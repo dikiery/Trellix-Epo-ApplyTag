@@ -1,0 +1,8 @@
+\Epo-WebAPI-Call.ps1 -url "https://eposerver:8443" -user "admin" -pass "P@ssw0rd" -tagname "migrasi" -filepath "C:\Users\Administrator.ENIDLAB\Documents\endpointlist\sample_data.txt"
+
+Parameter :
+-url
+-user
+-pass
+-tagname
+-filepath
