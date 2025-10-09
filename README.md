@@ -6,7 +6,7 @@ This is an example of how to list things you need to use the software and how to
 2. Connection to epo server
 3. Credential Of EPO with Admin Role
 4. Tag Name
-5. Text File that contains of System Nam (``)
+5. Text File that contains of System Name
    
 ## Usage
 This is an example of how to list things you need to use the software and how to install them.
