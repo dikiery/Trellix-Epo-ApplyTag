@@ -27,10 +27,6 @@ Parameter :
 
 ## Output
 
-Install::
-
-    $ pip install mcafee-epo
-    
 * Summary Result::
 ```sh
    Endpoint Found = 16
@@ -38,3 +34,12 @@ Install::
    Endpoint Succeed Apply Tag = 2
    Endpoint Failed Apply Tag = 22
 ```
+```sh
+   "SystemName","SystemTreeStatus","ApplyTagStatus","Tags","GroupID"
+   "EPOSERVER","1","1","BitLocker Deploy Test, BitLocker Deploy Test1, MIGRASI-10052025","3"
+   "ADSVR","1","1","BitLocker Deploy Test, BitLocker Deploy Test1, MIGRASI-10052025","6"
+   "DLPPP","0","0","-","0"
+```
+
+
+
