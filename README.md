@@ -43,18 +43,15 @@ Parameter :
    "DLPPP","0","0","-","0"
 ```
 1. SystemName
-3. SystemTreeStatus
+2. SystemTreeStatus
    value 1 means system name is found
    value 0 means system name is not found
-   
-5. ApplyTagStatus
+3. ApplyTagStatus
    value 1 means susscessfully aplly tag to system name
    value 0 means failed aplly tag to system name , mostly it because the tagging already applied
-   
-7. Tags
-   the tagging list already applied
-   
-9. GroupID
+4. Tags
+   the tagging list already applied  
+5. GroupID
    Group that assigned to system
 
 
