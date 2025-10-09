@@ -47,12 +47,12 @@ Parameter :
    * value 1 means system name is found
    * value 0 means system name is not found
 3. ApplyTagStatus
-   value 1 means susscessfully aplly tag to system name
-   value 0 means failed aplly tag to system name , mostly it because the tagging already applied
+   * value 1 means susscessfully aplly tag to system name
+   * value 0 means failed aplly tag to system name , mostly it because the tagging already applied
 4. Tags
-   the tagging list already applied  
+   * the tagging list already applied  
 5. GroupID
-   Group that assigned to system
+   * Group that assigned to system
 
 
 
