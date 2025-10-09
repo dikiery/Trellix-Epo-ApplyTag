@@ -26,11 +26,15 @@ Parameter :
 
 
 ## Output
-* Summary Result ::
 
-+++++++++++++++++++++++++++++++++++++++++
-Endpoint Found = 16
-Endpoint Not Found = 8
-Endpoint Succeed Apply Tag = 2
-Endpoint Failed Apply Tag = 22
-+++++++++++++++++++++++++++++++++++++++++
+Install::
+
+    $ pip install mcafee-epo
+    
+* Summary Result::
+
+   Endpoint Found = 16
+   Endpoint Not Found = 8
+   Endpoint Succeed Apply Tag = 2
+   Endpoint Failed Apply Tag = 22
+
