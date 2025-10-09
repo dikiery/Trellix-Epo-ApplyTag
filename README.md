@@ -27,19 +27,35 @@ Parameter :
 
 ## Output
 
-* Summary Result::
+* Summary Output Result
 ```sh
    Endpoint Found = 16
    Endpoint Not Found = 8
    Endpoint Succeed Apply Tag = 2
    Endpoint Failed Apply Tag = 22
 ```
+
+* CSV Format Outpu
 ```sh
    "SystemName","SystemTreeStatus","ApplyTagStatus","Tags","GroupID"
    "EPOSERVER","1","1","BitLocker Deploy Test, BitLocker Deploy Test1, MIGRASI-10052025","3"
    "ADSVR","1","1","BitLocker Deploy Test, BitLocker Deploy Test1, MIGRASI-10052025","6"
    "DLPPP","0","0","-","0"
 ```
+1. SystemName
+3. SystemTreeStatus
+   value 1 means system name is found
+   value 0 means system name is not found
+   
+5. ApplyTagStatus
+   value 1 means susscessfully aplly tag to system name
+   value 0 means failed aplly tag to system name , mostly it because the tagging already applied
+   
+7. Tags
+   the tagging list already applied
+   
+9. GroupID
+   Group that assigned to system
 
 
 
