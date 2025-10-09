@@ -35,7 +35,7 @@ Parameter :
    Endpoint Failed Apply Tag = 22
 ```
 
-* CSV Format Outpu
+* CSV Format Output
 ```sh
    "SystemName","SystemTreeStatus","ApplyTagStatus","Tags","GroupID"
    "EPOSERVER","1","1","BitLocker Deploy Test, BitLocker Deploy Test1, MIGRASI-10052025","3"
