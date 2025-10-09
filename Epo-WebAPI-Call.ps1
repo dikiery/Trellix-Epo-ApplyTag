@@ -1,4 +1,4 @@
-﻿#########################.\Epo-WebAPI-Call.ps1 -url "https://eposerver:8443" -user "admin" -pass "P@ssw0rd" -tagname "migrasi" -filepath "C:\Users\Administrator.ENIDLAB\Documents\endpointlist\sample_data.txt"
+#########################.\Epo-WebAPI-Call.ps1 -url "https://10.50.60.37:8443" -user "admin" -pass "P@ssw0rd" -tagname "migrasi" -filepath ".\endpointlist\sample_data.txt"
 param([string] $url,
 [string] $user,
 [string] $pass,
@@ -105,7 +105,8 @@ return $request_Tag
 
 
 ####################FUNCTION CHECK-SYSTEMNAME
-function Check-SystemName{param([string] $systemname)
+function Check-SystemName{param([string]$systemname,[bool]$IsLogged = $true)
+
 
 $URL=$BASE_URL+"system.find?:output=json&searchText="+$systemname
 $r=Invoke-RestMethod -Uri $URL -Credential $cred
@@ -115,35 +116,45 @@ $robject=$rjson|ConvertFrom-Json
 
 
 if ($robject.count -eq 1){
-Write-host "Hostname [$systemname] Is Found"
+if ($IsLogged -eq $true){Write-host "Hostname [$systemname] Is Found"}
 
 }else{
-write-host "Could Not Found [$systemname] In The System Tree"
+
+if ($IsLogged -eq $true){write-host "Could Not Found [$systemname] In The System Tree"}
 
 }
 return $rjson
 }
 
+
+
+################FUNCTION
 function Apply-Tagging {param([string] $systemname)
 
-$URL=$BASE_URL+"system.applyTag"
+$URL=$BASE_URL+"system.applyTag?:output=json"
 $BODY_PARAM="names=$systemname&tagID=$tag_id"
 
 #Write-Host $BODY_PARAM
 $r=Invoke-RestMethod -Uri $URL -Credential $cred -Method Post -Body $BODY_PARAM
+$robject=Get-json-format($r)
+$robject=$robject -replace "`r`n", ""
+$robject=$robject -replace "  ", ""
 
-$rjson=Get-json-format($r)
-$robject=$rjson|ConvertFrom-Json
+#$robject
+#$robject=$rjson|ConvertFrom-Json
 
-
-
-if ($robject.count -eq 1){
-Write-host "Successed Apply Tagging to [$hostname]"
+if ($robject -eq 1){
+    Write-host "Successed Apply Tagging to [$systemname]"
 
 }else{
-Write-host "Failed Apply Tagging to [$hostname]"
+    Write-host "Failed Apply Tagging to [$systemname]"
 }
-return $rjson
+
+$sysdetail=Check-SystemName -systemname $systemname -IsLogged $false
+$sysdetail=$sysdetail|ConvertFrom-Json
+$request_Tag="{SystemName:'"+$sysdetail[0]."EPOComputerProperties.ComputerName"+"',SystemTags:'"+$sysdetail[0]."EPOLeafNode.Tags"+"',SystemGroup:'"+$sysdetail[0]."EPOBranchNode.AutoID"+"',ApplyTagStatus:'"+$robject+"'}"
+$request_Tag=$request_Tag|ConvertFrom-json
+return $request_Tag
 }
 
 
@@ -167,16 +178,40 @@ Write-Host ""
 $result=Check-SystemName($hostname)
 $result=$result|ConvertFrom-Json
 if ($result.count -eq 1){
-Write-host "Applying Tag Name [$tag_name] to system [$hostname]"
-$rs=Apply-Tagging($hostname)
+    Write-host "Applying Tag Name [$tag_name] to system [$hostname]"
+    $rs=Apply-Tagging($hostname)
+    $EndpointStatus += New-Object -TypeName psobject -Property @{SystemName=$hostname; SystemTreeStatus=$result.count; ApplyTagStatus=$rs.ApplyTagStatus; Tags=$rs.SystemTags; GroupID=$rs.SystemGroup}
+}else{
+    $EndpointStatus += New-Object -TypeName psobject -Property @{SystemName=$hostname; SystemTreeStatus=$result.count; ApplyTagStatus=0; Tags='-'; GroupID='0'}
 }
-
 
 #$hostname+"|"+$result.count
-$endpointlist += New-Object -TypeName psobject -Property @{System_Name=$hostname; Status=$result.count}
+#Adding data into object
+#$rs=$rs|ConvertFrom-json
 
 }
+
+
+
 write-host ""
-$customObject=$endpointlist | Select-Object *, @{Status=1}
-$customObject
-$endpointlist.Status
+
+#$EndpointStatus
+
+$TotalNotfound=@($EndpointStatus | Select-Object *|Where-Object {$_.SystemTreeStatus -eq 0}).count
+$Totalfound=@($EndpointStatus | Select-Object *|Where-Object {$_.SystemTreeStatus -eq 1}).count
+$TotalSucceedApllyTag=@($EndpointStatus | Select-Object *|Where-Object {$_.ApplyTagStatus -eq 1}).count
+$TotalFailedApllyTag=@($EndpointStatus | Select-Object *|Where-Object {$_.ApplyTagStatus -eq 0}).count
+
+write-host ""
+write-host "+++++++++++++++++++++++++++++++++++++++++"
+write-host "Endpoint Found = $Totalfound"
+write-host "Endpoint Not Found = $TotalNotfound"
+write-host "Endpoint Succeed Apply Tag = $TotalSucceedApllyTag"
+write-host "Endpoint Failed Apply Tag = $TotalFailedApllyTag"
+write-host "+++++++++++++++++++++++++++++++++++++++++"
+write-host ""
+write-host ""
+
+$EndpointStatus|Select-Object SystemName,SystemTreeStatus,ApplyTagStatus,Tags,GroupID |convertto-csv
+$EndpointStatus|Select-Object SystemName,SystemTreeStatus,ApplyTagStatus,Tags,GroupID|convertto-csv|out-file .\endpointcsv.log
+
