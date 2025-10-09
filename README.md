@@ -22,3 +22,16 @@ Parameter :
 3. pass
 4. tagname
 5. filepath
+
+
+
+## Output
+* Summary Result
+  ```sh
++++++++++++++++++++++++++++++++++++++++++
+Endpoint Found = 16
+Endpoint Not Found = 8
+Endpoint Succeed Apply Tag = 2
+Endpoint Failed Apply Tag = 22
++++++++++++++++++++++++++++++++++++++++++
+  ```
